@@ -25,7 +25,7 @@ llm_gemini = ChatGoogleGenerativeAI(
 llm_groq = ChatGroq(
     model=settings.GROQ_MODEL,
     temperature=settings.TEMPERATURE,
-    api_key=settings.GROQ_API_KEY
+    api_key=settings.GROQ_API_KEY,
 )
 chain = prompt | llm_groq | StrOutputParser()
 

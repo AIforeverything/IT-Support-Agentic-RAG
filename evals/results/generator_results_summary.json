@@ -1,0 +1,10 @@
+{
+    "faithfulness": {
+        "completed": 10,
+        "average_score": 1.0
+    },
+    "answer_relevancy": {
+        "completed": 10,
+        "average_score": 1.0
+    }
+}

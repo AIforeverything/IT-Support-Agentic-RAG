@@ -1,0 +1,62 @@
+[
+    {
+        "id": "NC-COR-001",
+        "question": "What kind of company is NovaCore Technologies, what does it build, and which industries does it serve?",
+        "ideal_answer": "NovaCore Technologies is a software and cloud engineering company. It builds digital platforms, data products, and AI-powered enterprise solutions. It serves customers in financial services, retail, logistics, education, and technology.",
+        "source_session": "novacore_company_information.pdf, page 1"
+    },
+    {
+        "id": "NC-COR-002",
+        "question": "What is NovaCore's mission, and which values guide the company?",
+        "ideal_answer": "NovaCore's mission is to help organizations build reliable, secure, and useful digital products. Its stated values are customer impact, engineering quality, responsible AI, continuous learning, clear communication, and operational ownership.",
+        "source_session": "novacore_company_information.pdf, page 1"
+    },
+    {
+        "id": "NC-COR-003",
+        "question": "How much annual leave and sick leave do full-time employees receive, and what are the rules for planned leave?",
+        "ideal_answer": "Full-time employees receive 25 paid leave days per calendar year and 10 paid sick days each year. Employees joining after July 1 receive a prorated paid-leave allocation, and up to 5 unused leave days may be carried into the following year. Planned leave should normally be submitted through the HR portal at least 7 calendar days in advance and must be approved by the employee's direct manager.",
+        "source_session": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-COR-004",
+        "question": "What are the remote-work allowance and the approval requirements for a fully remote arrangement?",
+        "ideal_answer": "Employees may work remotely up to three days per week. Teams may designate common office days for collaboration. A fully remote arrangement requires approval from both the department head and Human Resources.",
+        "source_session": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-COR-005",
+        "question": "What reliability objectives does NovaCore set for customer-facing APIs, and what does error code ERR_CONN_8421 mean?",
+        "ideal_answer": "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions, and the monthly availability objective for customer-facing APIs is 99.95%. Error code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+        "source_session": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-COR-006",
+        "question": "Which team had the highest Q2 cloud cost, and what were the Q2 costs for all four teams?",
+        "ideal_answer": "The AI team had the highest Q2 cloud cost at $145,000. The other costs were Platform: $120,000; Data: $82,000; and Security: $64,000.",
+        "source_session": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-COR-007",
+        "question": "What is the enterprise customer refund policy for accidental duplicate charges and consumed usage-based infrastructure charges?",
+        "ideal_answer": "Enterprise subscription customers may request a refund for an accidental duplicate charge within 30 calendar days of the invoice date. Approved refunds are normally returned to the original payment method within 5 to 7 business days. Usage-based infrastructure charges that have already been consumed are non-refundable, except where required by law or explicitly approved by Finance.",
+        "source_session": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-COR-008",
+        "question": "What changed in payment-service release 4.8, what happened after deployment, and what cause did the incident review identify?",
+        "ideal_answer": "Payment-service release 4.8 was deployed during the week of August 17, 2026. It added a new fraud-scoring call and changed the default database connection-pool configuration. Monitoring showed higher checkout latency after deployment. The team rolled back the connection-pool configuration on August 20, 2026. The incident review identified connection-pool contention as the primary cause of the slowdown.",
+        "source_session": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-COR-009",
+        "question": "What security controls are required for access to internal systems, and which information or resources have restricted access?",
+        "ideal_answer": "Employees must use company-approved devices, disk encryption must be enabled, multi-factor authentication is required, and restricted internal systems must be accessed through the corporate VPN. Executive compensation data is confidential. Engineering runbooks are restricted to authorized Engineering personnel.",
+        "source_session": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-COR-010",
+        "question": "Describe the workflow from question routing through knowledge-base retrieval, evidence grading, web fallback, and answer generation.",
+        "ideal_answer": "The workflow starts at __start__ and sends the question to route_question. The router can send the request to direct_answer or to retriever_kb. The knowledge-base path proceeds to grade_kb_evidence. If the KB evidence is sufficient, the workflow uses generate_from_kb and then ends. If further evidence is needed, it proceeds to search_web and grade_web_evidence. From web evidence grading, the workflow can produce answer_insufficient, generate_from_web, or rewrite_query. The rewrite_query path loops back to retriever_kb. The direct-answer, KB-generation, insufficient-answer, and web-generation paths lead to __end__.",
+        "source_session": "workflow.png, supplied workflow diagram"
+    }
+]

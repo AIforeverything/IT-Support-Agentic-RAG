@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str = " "
     GROQ_API_KEY: str = " "
     GROQ_MODEL: str = " "  # required, otherwise pydantic throws an error
+    GROQ_MODEL_EVALS: str = " "
     OPENAI_API_KEY: str = " "
     OPENAI_MODEL_NAME: str = " "
     LANGSMITH_API_KEY: str = " "

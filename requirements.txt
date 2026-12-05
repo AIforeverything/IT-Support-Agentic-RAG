@@ -1,6 +1,6 @@
 # fast api related libraries
 fastapi==0.116.1
-uvicorn[standard]==0.35.0
+uvicorn
 jinja2==3.1.6
 python-multipart==0.0.20
 
@@ -42,5 +42,8 @@ litellm==1.95.1
 # opik==2.2.152
 # opik
 
+# RAGAS
+# ragas==0.4.4
+# datasets==5.2.0
 
 

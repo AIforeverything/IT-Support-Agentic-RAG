@@ -46,10 +46,22 @@
 
 23. **`app/guardrails/input_guardrails.py`**: add input guardrails
 
-24. 
-
 24. ** add evaluation
 
 25. ** check 'run.py' again.
+
+# Evaluation
+# 1. Component Level
+26. Retrieval Evaluation: Contextual Recall, Contextual Precision
+
+27. Generator Evaluation: Faithfulness, AnswerRelevancy
+
+# 2. Pipeline Level
+28. Pipeline Evaluation: Faithfulness, AnswerRelevancy, ContextualRelevancy
+    # we can use the same dataset used for generator evaluation for query.
+
+# 3. Application Level
+29. Using GEval: THREE APPLICATION-LEVEL QUALITY METRICS: Correctness, Completeness,  Style
+
 
 
