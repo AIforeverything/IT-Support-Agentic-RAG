@@ -1,0 +1,28 @@
+{
+  "evaluation_type": "generator",
+  "dataset": "novacore_faithfulness_answer_relevancy_golden_dataset_10.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generated_at": "2026-12-26T10:41:21.049816+00:00",
+  "total_test_cases": 10,
+  "metrics": {
+    "faithfulness": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 1,
+      "failed": 6,
+      "errors": 3,
+      "total_test_cases": 10
+    },
+    "answer_relevancy": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 1,
+      "failed": 6,
+      "errors": 3,
+      "total_test_cases": 10
+    }
+  }
+}

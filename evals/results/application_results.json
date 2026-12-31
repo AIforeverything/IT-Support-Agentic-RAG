@@ -1,0 +1,293 @@
+{
+  "evaluation_type": "application",
+  "dataset": "geval_application_correctness_golden_dataset.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generator_delay_seconds": 0.0,
+  "case_delay_seconds": 0.0,
+  "top_n_ranked": 3,
+  "generated_at": "2026-12-26T15:26:06.392730+00:00",
+  "total_test_cases": 10,
+  "summary": {
+    "correctness": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 2,
+      "failed": 5,
+      "errors": 3,
+      "total_test_cases": 10
+    },
+    "completeness": {
+      "completed": 7,
+      "average_score": 0.9571,
+      "passed": 2,
+      "failed": 5,
+      "errors": 3,
+      "total_test_cases": 10
+    }
+  },
+  "results": [
+    {
+      "id": "NC-COR-001",
+      "input": "What kind of company is NovaCore Technologies, what does it build, and which industries does it serve?",
+      "expected_output": "NovaCore Technologies is a software and cloud engineering company. It builds digital platforms, data products, and AI-powered enterprise solutions. It serves customers in financial services, retail, logistics, education, and technology.",
+      "actual_output": "NovaCore Technologies is a software and cloud engineering company. It builds digital platforms, data products, and AI-powered enterprise solutions (primary business: cloud platforms, data engineering, AI systems, and enterprise software). The company serves customers in the following industries: financial services, retail, logistics, education, and technology.",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420",
+        "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering",
+        "NovaCore Technologies - Internal Company Information\nPage 2\n3. Employee Leave Policy\nFull-time employees receive 25 paid leave days per calendar year. Employees joining after July 1\nreceive a prorated allocation. Up to 5 unused leave days may be carried into the following year.\nEmployees also receive 10 paid sick days each year. Planned leave should normally be submitted\nthrough the HR portal at least 7 calendar days in advance and approved by the employee's direct\nmanager."
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output accurately reflects all factual claims from the expected output, including the company description, built solutions, and served industries. There are no contradictions or false statements; the only difference is extra accurate detail about primary business areas in parentheses, which is not penalized per the evaluation steps. The outputs are fully consistent.",
+          "success": true,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output covers all three key points from the expected output: it correctly identifies NovaCore Technologies as a software and cloud engineering company, lists the same digital platforms, data products, and AI-powered enterprise solutions it builds, and enumerates the exact same industries (financial services, retail, logistics, education, and technology). The additional detail about primary business in parentheses is accurate but does not detract from coverage. All expected content is present and accurately represented.",
+          "success": true,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 1"
+    },
+    {
+      "id": "NC-COR-002",
+      "input": "What is NovaCore's mission, and which values guide the company?",
+      "expected_output": "NovaCore's mission is to help organizations build reliable, secure, and useful digital products. Its stated values are customer impact, engineering quality, responsible AI, continuous learning, clear communication, and operational ownership.",
+      "actual_output": "NovaCore's mission is to help organizations build reliable, secure, and useful digital products. The company's core values and guiding principles include:\n\n- Customer impact  \n- Engineering quality  \n- Responsible AI  \n- Continuous learning  \n- Clear communication  \n- Operational ownership",
+      "retrieval_context": [
+        "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering",
+        "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420",
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output correctly states NovaCore's mission and lists all six values (customer impact, engineering quality, responsible AI, continuous learning, clear communication, operational ownership) without any factual errors or contradictions. The minor formatting difference between bullet points and a comma-separated list is not a factual issue, consistent with the evaluation steps that do not penalize presentation variations.",
+          "success": true,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output accurately reproduces NovaCore's mission statement and lists all six core values (customer impact, engineering quality, responsible AI, continuous learning, clear communication, and operational ownership) that appear in the expected output. Every key point is present and factually correct, with no omissions or inaccuracies.",
+          "success": true,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 1"
+    },
+    {
+      "id": "NC-COR-003",
+      "input": "How much annual leave and sick leave do full-time employees receive, and what are the rules for planned leave?",
+      "expected_output": "Full-time employees receive 25 paid leave days per calendar year and 10 paid sick days each year. Employees joining after July 1 receive a prorated paid-leave allocation, and up to 5 unused leave days may be carried into the following year. Planned leave should normally be submitted through the HR portal at least 7 calendar days in advance and must be approved by the employee's direct manager.",
+      "actual_output": "",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 2\n3. Employee Leave Policy\nFull-time employees receive 25 paid leave days per calendar year. Employees joining after July 1\nreceive a prorated allocation. Up to 5 unused leave days may be carried into the following year.\nEmployees also receive 10 paid sick days each year. Planned leave should normally be submitted\nthrough the HR portal at least 7 calendar days in advance and approved by the employee's direct\nmanager.",
+        "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions."
+      ],
+      "metrics": {
+        "correctness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Correctness [GEval]' metric"
+        },
+        "completeness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Completeness [GEval]' metric"
+        }
+      },
+      "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+      "id": "NC-COR-004",
+      "input": "What are the remote-work allowance and the approval requirements for a fully remote arrangement?",
+      "expected_output": "Employees may work remotely up to three days per week. Teams may designate common office days for collaboration. A fully remote arrangement requires approval from both the department head and Human Resources.",
+      "actual_output": "Based on NovaCore's internal documentation:\n\n**Remote-Work Allowance**\n- Home internet: All employees may expense up to **$50 per month** for work-related home internet.\n- Home-office equipment: New full-time employees may request a one-time allowance of up to **$600**.\n\n**Approval Requirements for Fully Remote Arrangement**\n- Fully remote arrangements require approval from **both the department head and Human Resources**.\n- Employees may work remotely up to **three days per week**, and teams may designate common office days for collaboration.",
+      "retrieval_context": [
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
+        "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output contains no factual errors or contradictions relative to the expected output. All claims about fully remote approval requirements (department head and Human Resources) and remote-day limits (up to three days per week with common office days) match the expected output exactly. The additional remote-work allowance details (home internet up to $50/month, one-time equipment allowance up to $600 for new full-time employees) are accurate and do not contradict the expected output, consistent with the evaluation steps' guidance not to penalize extra accurate facts.",
+          "success": false,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output covers all three key points from the expected output: employees may work remotely up to three days per week, teams may designate common office days for collaboration, and fully remote arrangements require approval from both the department head and Human Resources. Additional accurate details about allowances are included but do not affect the coverage of required points.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+      "id": "NC-COR-005",
+      "input": "What reliability objectives does NovaCore set for customer-facing APIs, and what does error code ERR_CONN_8421 mean?",
+      "expected_output": "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions, and the monthly availability objective for customer-facing APIs is 99.95%. Error code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+      "actual_output": "NovaCore's reliability objectives for customer-facing APIs are:\n- P95 API latency must remain below **250 milliseconds** during normal operating conditions.\n- The monthly availability objective is **99.95%**.\n\nError code **ERR_CONN_8421** means: the primary database connection pool is exhausted.",
+      "retrieval_context": [
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
+        "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output contains no factual errors or contradictions; all claims accurately match the expected output regarding NovaCore's P95 latency objective, 99.95% availability target, and the meaning of ERR_CONN_8421.",
+          "success": false,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output covers all three key points from the expected output: P95 API latency must remain below 250 milliseconds during normal operating conditions, the monthly availability objective of 99.95% for customer-facing APIs, and ERR_CONN_8421 indicating the primary database connection pool is exhausted. No key points are missed, and the information is accurate and complete.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+      "id": "NC-COR-006",
+      "input": "Which team had the highest Q2 cloud cost, and what were the Q2 costs for all four teams?",
+      "expected_output": "The AI team had the highest Q2 cloud cost at $145,000. The other costs were Platform: $120,000; Data: $82,000; and Security: $64,000.",
+      "actual_output": "The AI team had the highest Q2 cloud cost at $145,000. The Q2 cloud costs for all four teams were:\n- AI: $145,000\n- Platform: $120,000\n- Data: $82,000\n- Security: $64,000",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
+        "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions."
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output correctly identifies the AI team as having the highest Q2 cloud cost at $145,000 and lists the Q2 costs for all four teams (AI: $145,000, Platform: $120,000, Data: $82,000, Security: $64,000), which fully matches the expected output's values with no factual contradictions or errors. The output is factually accurate and consistent with the expected result.",
+          "success": false,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output correctly identifies the AI team as having the highest Q2 cloud cost at $145,000 and lists the Q2 costs for all four teams (Platform: $120,000, Data: $82,000, Security: $64,000), covering all key points present in the expected output. It includes the cost values accurately and does not miss any required information.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+      "id": "NC-COR-007",
+      "input": "What is the enterprise customer refund policy for accidental duplicate charges and consumed usage-based infrastructure charges?",
+      "expected_output": "Enterprise subscription customers may request a refund for an accidental duplicate charge within 30 calendar days of the invoice date. Approved refunds are normally returned to the original payment method within 5 to 7 business days. Usage-based infrastructure charges that have already been consumed are non-refundable, except where required by law or explicitly approved by Finance.",
+      "actual_output": "According to NovaCore's Enterprise Customer Refund Policy (Section 9):\n\n- Enterprise subscription customers may request a refund for an accidental duplicate charge within **30 calendar days** of the invoice date. Approved refunds are normally returned to the original payment method within **5 to 7 business days**.\n- Usage-based infrastructure charges that have already been consumed are **non-refundable**, except where required by law or explicitly approved by Finance.",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
+        "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "All factual claims in the actual output match the expected output: the 30-calendar-day refund window for accidental duplicate charges, the 5-to-7-business-day refund processing time, and the non-refundable status of consumed usage-based infrastructure charges with law/Finance exceptions. The additional source attribution is accurate and does not contradict the expected output. No factual errors, contradictions, or inaccuracies are present.",
+          "success": false,
+          "error": null
+        },
+        "completeness": {
+          "score": 1.0,
+          "reason": "The actual output covers all three key points from the expected output: refund eligibility for accidental duplicate charges within 30 calendar days of the invoice date, refund processing time of 5 to 7 business days to the original payment method, and the non-refundable nature of consumed usage-based infrastructure charges with exceptions for law or explicit Finance approval. All factual details match exactly, and no key points are missed or incorrectly stated.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+      "id": "NC-COR-008",
+      "input": "What changed in payment-service release 4.8, what happened after deployment, and what cause did the incident review identify?",
+      "expected_output": "Payment-service release 4.8 was deployed during the week of August 17, 2026. It added a new fraud-scoring call and changed the default database connection-pool configuration. Monitoring showed higher checkout latency after deployment. The team rolled back the connection-pool configuration on August 20, 2026. The incident review identified connection-pool contention as the primary cause of the slowdown.",
+      "actual_output": "- **Changes in release 4.8**: Added a new fraud-scoring call and changed the default database connection-pool configuration.  \n- **After deployment**: Monitoring showed higher checkout latency. The team rolled back the connection-pool configuration on August 20, 2026.  \n- **Incident review cause**: Identified connection-pool contention as the primary cause of the slowdown.",
+      "retrieval_context": [
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
+        "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted."
+      ],
+      "metrics": {
+        "correctness": {
+          "score": 1.0,
+          "reason": "The actual output accurately reflects all factual claims from the expected output: the fraud-scoring call and connection-pool configuration changes in release 4.8, the higher checkout latency after deployment, the rollback on August 20, 2026, and the incident review identifying connection-pool contention as the primary cause. No claims in the actual output contradict the expected output, and no factual errors are present. The output is consistent with the test case parameters.",
+          "success": false,
+          "error": null
+        },
+        "completeness": {
+          "score": 0.7,
+          "reason": "The actual output covers most key points: it correctly identifies the new fraud-scoring call, the default database connection-pool configuration change, the post-deployment increase in checkout latency, the rollback on August 20, 2026, and the incident review's finding of connection-pool contention as the primary cause. However, it omits the specific deployment timing of 'during the week of August 17, 2026' referenced in the expected output, resulting in some missed key points.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+      "id": "NC-COR-009",
+      "input": "What security controls are required for access to internal systems, and which information or resources have restricted access?",
+      "expected_output": "Employees must use company-approved devices, disk encryption must be enabled, multi-factor authentication is required, and restricted internal systems must be accessed through the corporate VPN. Executive compensation data is confidential. Engineering runbooks are restricted to authorized Engineering personnel.",
+      "actual_output": "",
+      "retrieval_context": [
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
+        "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Correctness [GEval]' metric"
+        },
+        "completeness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Completeness [GEval]' metric"
+        }
+      },
+      "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+      "id": "NC-COR-010",
+      "input": "Describe the workflow from question routing through knowledge-base retrieval, evidence grading, web fallback, and answer generation.",
+      "expected_output": "The workflow starts at __start__ and sends the question to route_question. The router can send the request to direct_answer or to retriever_kb. The knowledge-base path proceeds to grade_kb_evidence. If the KB evidence is sufficient, the workflow uses generate_from_kb and then ends. If further evidence is needed, it proceeds to search_web and grade_web_evidence. From web evidence grading, the workflow can produce answer_insufficient, generate_from_web, or rewrite_query. The rewrite_query path loops back to retriever_kb. The direct-answer, KB-generation, insufficient-answer, and web-generation paths lead to __end__.",
+      "actual_output": "",
+      "retrieval_context": [
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is"
+      ],
+      "metrics": {
+        "correctness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Correctness [GEval]' metric"
+        },
+        "completeness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Completeness [GEval]' metric"
+        }
+      },
+      "source": "workflow.png, supplied workflow diagram"
+    }
+  ]
+}

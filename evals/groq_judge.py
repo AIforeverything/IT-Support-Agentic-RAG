@@ -14,7 +14,7 @@ class GroqJudge(DeepEvalBaseLLM):
         self.llm = ChatGroq(
             model=settings.GROQ_MODEL_EVALS,
             temperature=settings.TEMPERATURE,
-            api_key=(settings.GROQ_API_KEY),
+            api_key=(settings.GROQ_API_KEY)rintrint(context, "\n")rint(context, "\n"),
             model_kwargs={"response_format": {"type": "json_object"}},
         )
 

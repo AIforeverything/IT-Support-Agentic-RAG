@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     GROQ_MODEL_EVALS: str = " "
     OPENAI_API_KEY: str = " "
     OPENAI_MODEL_NAME: str = " "
+    NVIDIA_API_KEY: str = " "
+    DEFAULT_NIM_MODEL: str = " "
+
     LANGSMITH_API_KEY: str = " "
     TAVILY_API_KEY: str  # required
     TEMPERATURE: float = 0
@@ -39,9 +42,9 @@ class Settings(BaseSettings):
 
     PROMPT_VERSION: str = "1.0.0"
 
-    # OPIK_API_KEY: str= ""
-    # OPIK_WORKSPACE: str= ""
-    # OPIK_PROJECT_NAME: str= ""
+    # Evaluation
+    THRESHOLD: float = 0.7
+    DELAY_SECONDS: int = 1
 
     model_config = SettingsConfigDict(
         title="Enterprise IT Support Agentic RAG",

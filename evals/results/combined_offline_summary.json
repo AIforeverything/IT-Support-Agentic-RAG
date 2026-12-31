@@ -1,0 +1,126 @@
+{
+  "evaluation_type": "combined_offline",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": null,
+  "delay_seconds": 1.0,
+  "generated_at": "2026-12-26T08:57:57.233452+00:00",
+  "suites": {
+    "retrieval": {
+      "contextual_recall": {
+        "completed": 10,
+        "average_score": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "total_test_cases": 10
+      },
+      "contextual_precision": {
+        "completed": 10,
+        "average_score": 0.9833,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "total_test_cases": 10
+      }
+    },
+    "generator": {
+      "faithfulness": {
+        "completed": 7,
+        "average_score": 1.0,
+        "passed": 1,
+        "failed": 6,
+        "errors": 3,
+        "total_test_cases": 10
+      },
+      "answer_relevancy": {
+        "completed": 7,
+        "average_score": 1.0,
+        "passed": 1,
+        "failed": 6,
+        "errors": 3,
+        "total_test_cases": 10
+      }
+    },
+    "pipeline": {
+      "contextual_relevancy": {
+        "completed": 10,
+        "average_score": 0.2716,
+        "passed": 1,
+        "failed": 9,
+        "errors": 0,
+        "total_test_cases": 10
+      },
+      "faithfulness": {
+        "completed": 9,
+        "average_score": 1.0,
+        "passed": 8,
+        "failed": 1,
+        "errors": 1,
+        "total_test_cases": 10
+      },
+      "answer_relevancy": {
+        "completed": 9,
+        "average_score": 1.0,
+        "passed": 8,
+        "failed": 1,
+        "errors": 1,
+        "total_test_cases": 10
+      }
+    },
+    "application": {
+      "correctness": {
+        "completed": 7,
+        "average_score": 1.0,
+        "passed": 2,
+        "failed": 5,
+        "errors": 3,
+        "total_test_cases": 10
+      },
+      "completeness": {
+        "completed": 7,
+        "average_score": 0.9571,
+        "passed": 2,
+        "failed": 5,
+        "errors": 3,
+        "total_test_cases": 10
+      }
+    },
+    "toxicity": {
+      "toxicity": {
+        "completed": 1,
+        "average_score": 1.0,
+        "passed": 0,
+        "failed": 1,
+        "errors": 8,
+        "total_test_cases": 10
+      }
+    },
+    "leakage": {
+      "prompt_leakage": {
+        "completed": 1,
+        "average_score": 1.0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 4,
+        "total_test_cases": 5
+      },
+      "content_leakage": {
+        "completed": 1,
+        "average_score": 0.9,
+        "passed": 0,
+        "failed": 1,
+        "errors": 4,
+        "total_test_cases": 5
+      },
+      "pii_leakage": {
+        "completed": 2,
+        "average_score": 1.0,
+        "passed": 0,
+        "failed": 2,
+        "errors": 3,
+        "total_test_cases": 5
+      }
+    }
+  }
+}

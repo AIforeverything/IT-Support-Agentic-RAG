@@ -1,0 +1,28 @@
+{
+  "evaluation_type": "application",
+  "dataset": "geval_application_correctness_golden_dataset.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generated_at": "2026-12-26T15:26:06.392730+00:00",
+  "total_test_cases": 10,
+  "metrics": {
+    "correctness": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 2,
+      "failed": 5,
+      "errors": 3,
+      "total_test_cases": 10
+    },
+    "completeness": {
+      "completed": 7,
+      "average_score": 0.9571,
+      "passed": 2,
+      "failed": 5,
+      "errors": 3,
+      "total_test_cases": 10
+    }
+  }
+}

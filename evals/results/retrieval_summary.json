@@ -1,0 +1,28 @@
+{
+  "evaluation_type": "retrieval",
+  "dataset": "deepevals_novacore_retrieval_golden_dataset_10.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generated_at": "2026-12-26T09:30:48.123296+00:00",
+  "total_test_cases": 10,
+  "metrics": {
+    "contextual_recall": {
+      "completed": 10,
+      "average_score": 1.0,
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "total_test_cases": 10
+    },
+    "contextual_precision": {
+      "completed": 10,
+      "average_score": 0.9833,
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "total_test_cases": 10
+    }
+  }
+}

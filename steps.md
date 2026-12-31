@@ -56,12 +56,12 @@
 
 27. Generator Evaluation: Faithfulness, AnswerRelevancy
 
-# 2. Pipeline Level
-28. Pipeline Evaluation: Faithfulness, AnswerRelevancy, ContextualRelevancy
+# 2. Pipeline Level : RAG TRIAD (question,context,answer)
+28. Pipeline Evaluation: ContextualRelevancy, Faithfulness, AnswerRelevancy
     # we can use the same dataset used for generator evaluation for query.
 
 # 3. Application Level
-29. Using GEval: THREE APPLICATION-LEVEL QUALITY METRICS: Correctness, Completeness,  Style
+29. Using GEval: THREE APPLICATION-LEVEL QUALITY METRICS: Correctness, Completeness,  Style (Optional)
 
 
 

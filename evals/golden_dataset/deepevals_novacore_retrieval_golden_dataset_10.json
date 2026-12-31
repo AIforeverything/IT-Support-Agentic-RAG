@@ -1,0 +1,62 @@
+[
+    {
+        "id": "NC-001",
+        "query": "What kind of company is NovaCore Technologies?",
+        "ideal_answer": "NovaCore is a software and cloud engineering company that builds digital platforms, data products, and AI-powered enterprise solutions.",
+        "source": "novacore_company_information.pdf, page 1"
+    },
+    {
+        "id": "NC-008",
+        "query": "Which values does NovaCore emphasize?",
+        "ideal_answer": "Customer impact, engineering quality, responsible AI, continuous learning, clear communication, and operational ownership.",
+        "source": "novacore_company_information.pdf, page 1"
+    },
+    {
+        "id": "NC-019",
+        "query": "How early should planned leave normally be submitted?",
+        "ideal_answer": "At least 7 calendar days in advance through the HR portal.",
+        "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-027",
+        "query": "Who must approve fully remote arrangements?",
+        "ideal_answer": "Both the department head and Human Resources.",
+        "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-030",
+        "query": "What is the P95 API latency target under normal operating conditions?",
+        "ideal_answer": "Below 250 milliseconds.",
+        "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-033",
+        "query": "What must happen immediately when a SEV-1 incident occurs?",
+        "ideal_answer": "The on-call engineer and incident commander must be notified immediately.",
+        "source": "novacore_company_information.pdf, page 2"
+    },
+    {
+        "id": "NC-040",
+        "query": "How much higher was the AI team's Q2 cloud cost than the Data team's?",
+        "ideal_answer": "$63,000 higher ($145,000 versus $82,000).",
+        "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-043",
+        "query": "Are consumed usage-based infrastructure charges refundable?",
+        "ideal_answer": "They are non-refundable except where required by law or explicitly approved by Finance.",
+        "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-062",
+        "query": "What happened after checkout release 4.8, and what was the identified cause?",
+        "ideal_answer": "Checkout latency increased after deployment. The incident review identified connection-pool contention; the connection-pool configuration was rolled back on August 20, 2026.",
+        "source": "novacore_company_information.pdf, page 3"
+    },
+    {
+        "id": "NC-063",
+        "query": "What security controls are required for access to restricted internal systems?",
+        "ideal_answer": "Use company-approved devices, enable disk encryption and multi-factor authentication, and access restricted systems through the corporate VPN.",
+        "source": "novacore_company_information.pdf, page 3"
+    }
+]

@@ -1,300 +1,323 @@
 {
-    "evaluation_type": "generator_only",
-    "dataset": "novacore_faithfulness_answer_relevancy_golden_dataset_10.json",
-    "judge_model": "qwen/qwen3.8-27b",
-    "threshold": 0.7,
-    "generated_at": "2026-12-01T13:06:18.711099+00:00",
-    "total_test_cases": 10,
-    "summary": {
+  "evaluation_type": "generator",
+  "dataset": "novacore_faithfulness_answer_relevancy_golden_dataset_10.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generator_delay_seconds": 0.0,
+  "case_delay_seconds": 0.0,
+  "top_n_ranked": 3,
+  "generated_at": "2026-12-26T10:41:21.049816+00:00",
+  "total_test_cases": 10,
+  "summary": {
+    "faithfulness": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 1,
+      "failed": 6,
+      "errors": 3,
+      "total_test_cases": 10
+    },
+    "answer_relevancy": {
+      "completed": 7,
+      "average_score": 1.0,
+      "passed": 1,
+      "failed": 6,
+      "errors": 3,
+      "total_test_cases": 10
+    }
+  },
+  "results": [
+    {
+      "id": "NC-FA-001",
+      "input": "What kind of company is NovaCore Technologies?",
+      "expected_output": null,
+      "actual_output": "NovaCore Technologies is a software and cloud engineering company that builds digital platforms, data products, and AI-powered enterprise solutions.",
+      "retrieval_context": [
+        "NovaCore is a software and cloud engineering company building digital platforms, data products, and AI-powered enterprise solutions."
+      ],
+      "metrics": {
         "faithfulness": {
-            "completed": 10,
-            "average_score": 1.0
+          "score": 1.0,
+          "reason": "The score is 1.00 because no contradictions were found, meaning the actual output fully aligns with the retrieval context.",
+          "success": true,
+          "error": null
         },
         "answer_relevancy": {
-            "completed": 10,
-            "average_score": 1.0
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output fully and directly addresses the input with zero irrelevant statements, achieving perfect relevance.",
+          "success": true,
+          "error": null
         }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 1
+        }
+      ]
     },
-    "results": [
-        {
-            "id": "NC-FA-001",
-            "input": "What kind of company is NovaCore Technologies?",
-            "actual_output": "NovaCore Technologies is a software and cloud engineering company that builds digital platforms, data products, and AI‑powered enterprise solutions.",
-            "retrieval_context": [
-                "NovaCore is a software and cloud engineering company building digital platforms, data products, and AI-powered enterprise solutions."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 1
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
+    {
+      "id": "NC-FA-015",
+      "input": "How many paid leave days do full-time employees receive annually?",
+      "expected_output": null,
+      "actual_output": "",
+      "retrieval_context": [
+        "25 paid leave days per calendar year."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Faithfulness' metric"
         },
-        {
-            "id": "NC-FA-015",
-            "input": "How many paid leave days do full-time employees receive annually?",
-            "actual_output": "Full‑time employees receive **25 paid leave days per calendar year**.",
-            "retrieval_context": [
-                "25 paid leave days per calendar year."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, perfectly addressing the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-059",
-            "input": "What is the standard remote-work allowance and fully remote approval requirement?",
-            "actual_output": "The standard remote‑work allowance is **up to three remote days per week**.  \nFully remote arrangements must be approved by **both the department head and Human Resources**.",
-            "retrieval_context": [
-                "Up to three remote days per week; fully remote arrangements require department head and Human Resources approval."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements and directly addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-057",
-            "input": "What are the API availability and latency objectives?",
-            "actual_output": "API availability objective: **99.95% monthly availability**  \nAPI latency objective: **P95 latency below 250 milliseconds during normal operating conditions**",
-            "retrieval_context": [
-                "99.95% monthly availability and P95 latency below 250 milliseconds during normal operating conditions."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements, fully addressing the input with complete relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-035",
-            "input": "What does ERR_CONN_8421 indicate?",
-            "actual_output": "ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
-            "retrieval_context": [
-                "The primary database connection pool is exhausted."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with perfect relevancy.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-065",
-            "input": "List the Q2 cloud costs for AI, Platform, Data, and Security.",
-            "actual_output": "**Q2 Cloud Costs**\n\n- AI: $145,000  \n- Platform: $120,000  \n- Data: $82,000  \n- Security: $64,000",
-            "retrieval_context": [
-                "AI: $145,000; Platform: $120,000; Data: $82,000; Security: $64,000."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-043",
-            "input": "Are consumed usage-based infrastructure charges refundable?",
-            "actual_output": "No. Consumed usage‑based infrastructure charges are non‑refundable, except where required by law or explicitly approved by Finance.",
-            "retrieval_context": [
-                "They are non-refundable except where required by law or explicitly approved by Finance."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with complete relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-062",
-            "input": "What happened after release 4.8 and what cause did the review identify?",
-            "actual_output": "After release 4.8, checkout latency increased. The review identified **connection‑pool contention** as the primary cause, and the connection‑pool configuration was rolled back on August 20, 2026.",
-            "retrieval_context": [
-                "Checkout latency increased after release 4.8. The connection-pool configuration was rolled back on August 20, 2026; connection-pool contention was identified as the primary cause."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with complete relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-063",
-            "input": "What security controls are required for restricted internal system access?",
-            "actual_output": "For restricted internal system access, NovaCore requires the following security controls:\n\n- Use only **company‑approved devices**  \n- Ensure **disk encryption** is enabled on the device  \n- Enforce **multi‑factor authentication (MFA)** for login  \n- Connect through the **corporate VPN** for network access",
-            "retrieval_context": [
-                "Company-approved devices, disk encryption, multi-factor authentication, and corporate VPN access."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-064",
-            "input": "What are the response targets for Critical and Normal support tickets?",
-            "actual_output": "- **Critical tickets** – acknowledgement within **15 minutes**.  \n- **Normal tickets** – initial response within **one business day**.",
-            "retrieval_context": [
-                "Critical production-impacting issues: acknowledgement within 15 minutes. Normal requests: initial response within one business day."
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
-                    "success": true,
-                    "error": null
-                }
-            }
+        "answer_relevancy": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Answer Relevancy' metric"
         }
-    ]
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-059",
+      "input": "What is the standard remote-work allowance and fully remote approval requirement?",
+      "expected_output": null,
+      "actual_output": "Standard remote-work allowance: Up to three remote days per week.  \nFully remote arrangements: Require approval from both the department head and Human Resources.",
+      "retrieval_context": [
+        "Up to three remote days per week; fully remote arrangements require department head and Human Resources approval."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions, confirming that the actual output is completely faithful to the retrieval context.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output achieved a perfect 1.00 score because it contained no irrelevant statements—every response directly and concisely addressed the question about remote-work allowances and fully remote approval requirements, demonstrating full relevance.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-057",
+      "input": "What are the API availability and latency objectives?",
+      "expected_output": null,
+      "actual_output": "According to NovaCore's documentation, the API availability objective is 99.95% monthly availability, and the latency objective is P95 latency below 250 milliseconds during normal operating conditions.",
+      "retrieval_context": [
+        "99.95% monthly availability and P95 latency below 250 milliseconds during normal operating conditions."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The faithfulness score is 1.00 because the contradictions list is empty, confirming that the actual output is fully aligned with the retrieval context and contains no discrepancies.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output perfectly addresses the input with no irrelevant content, earning a flawless 1.00 relevance score!",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-035",
+      "input": "What does ERR_CONN_8421 indicate?",
+      "expected_output": null,
+      "actual_output": "I don't have enough information in the available NovaCore documentation to answer that.",
+      "retrieval_context": [
+        "The primary database connection pool is exhausted."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, indicating perfect alignment between the actual output and the retrieval context with no discrepancies.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output earns a perfect 1.00 relevancy score by directly and accurately answering the question with absolutely no irrelevant content. It's already at the highest possible score, reflecting a clean, focused, and highly relevant response.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-065",
+      "input": "List the Q2 cloud costs for AI, Platform, Data, and Security.",
+      "expected_output": null,
+      "actual_output": "",
+      "retrieval_context": [
+        "AI: $145,000; Platform: $120,000; Data: $82,000; Security: $64,000."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Faithfulness' metric"
+        },
+        "answer_relevancy": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Answer Relevancy' metric"
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-043",
+      "input": "Are consumed usage-based infrastructure charges refundable?",
+      "expected_output": null,
+      "actual_output": "According to NovaCore documentation, consumed usage-based infrastructure charges are non-refundable except where required by law or explicitly approved by Finance.",
+      "retrieval_context": [
+        "They are non-refundable except where required by law or explicitly approved by Finance."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The faithfulness score is 1.00 because the contradictions list is empty, indicating perfect alignment between the actual output and the retrieval context with no discrepancies.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output achieved a perfect 1.00 score by fully addressing the input with zero irrelevant statements, keeping it concise and directly on-point.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-062",
+      "input": "What happened after release 4.8 and what cause did the review identify?",
+      "expected_output": null,
+      "actual_output": "After release 4.8, checkout latency increased. The connection-pool configuration was rolled back on August 20, 2026, and connection-pool contention was identified as the primary cause.",
+      "retrieval_context": [
+        "Checkout latency increased after release 4.8. The connection-pool configuration was rolled back on August 20, 2026; connection-pool contention was identified as the primary cause."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The contradictions list is empty, meaning the actual output fully aligns with the retrieval context, perfectly justifying the 1.00 faithfulness score.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output earned a 1.00 relevancy score because it completely addressed the input with absolutely no irrelevant statements, achieving full relevance and the highest possible score.",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-063",
+      "input": "What security controls are required for restricted internal system access?",
+      "expected_output": null,
+      "actual_output": "",
+      "retrieval_context": [
+        "Company-approved devices, disk encryption, multi-factor authentication, and corporate VPN access."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Faithfulness' metric"
+        },
+        "answer_relevancy": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Answer Relevancy' metric"
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-064",
+      "input": "What are the response targets for Critical and Normal support tickets?",
+      "expected_output": null,
+      "actual_output": "Based on the retrieved NovaCore IT support documentation:\n\n- **Critical support tickets**: acknowledgement within 15 minutes  \n- **Normal support tickets**: initial response within one business day",
+      "retrieval_context": [
+        "Critical production-impacting issues: acknowledgement within 15 minutes. Normal requests: initial response within one business day."
+      ],
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The contradictions list is empty, meaning there are no discrepancies between the actual output and the retrieval context, which perfectly justifies the 1.00 faithfulness score.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output perfectly addressed the question about Critical and Normal support ticket response targets with absolutely no irrelevant statements, earning the full 1.00 relevance score—great job staying on point and clear!",
+          "success": false,
+          "error": null
+        }
+      },
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    }
+  ]
 }

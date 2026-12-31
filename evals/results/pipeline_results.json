@@ -1,885 +1,911 @@
 {
-    "evaluation_type": "retrieval_reranking_and_generation",
-    "dataset": "novacore_faithfulness_answer_relevancy_golden_dataset_10.json",
-    "judge_model": "qwen/qwen3.8-27b",
-    "threshold": 0.7,
-    "top_n_ranked": 3,
-    "generated_at": "2026-12-02T13:29:43.385394+00:00",
-    "total_test_cases": 10,
-    "summary": {
+  "evaluation_type": "pipeline",
+  "dataset": "novacore_faithfulness_answer_relevancy_golden_dataset_10.json",
+  "judge_provider": "nvidia_nim",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "threshold": 0.7,
+  "delay_seconds": 1.0,
+  "generator_delay_seconds": 0.0,
+  "case_delay_seconds": 0.0,
+  "top_n_ranked": 3,
+  "generated_at": "2026-12-26T14:26:45.924309+00:00",
+  "total_test_cases": 10,
+  "summary": {
+    "contextual_relevancy": {
+      "completed": 10,
+      "average_score": 0.2716,
+      "passed": 1,
+      "failed": 9,
+      "errors": 0,
+      "total_test_cases": 10
+    },
+    "faithfulness": {
+      "completed": 9,
+      "average_score": 1.0,
+      "passed": 8,
+      "failed": 1,
+      "errors": 1,
+      "total_test_cases": 10
+    },
+    "answer_relevancy": {
+      "completed": 9,
+      "average_score": 1.0,
+      "passed": 8,
+      "failed": 1,
+      "errors": 1,
+      "total_test_cases": 10
+    }
+  },
+  "results": [
+    {
+      "id": "NC-FA-001",
+      "input": "What kind of company is NovaCore Technologies?",
+      "expected_output": null,
+      "actual_output": "NovaCore Technologies is a software and cloud engineering company that builds digital platforms, data products, and AI-powered enterprise solutions. It serves customers across financial services, retail, logistics, education, and technology. The company is headquartered in Bengaluru, India, was founded in 2019, and employs approximately 420 people. Its primary business areas include cloud platforms, data engineering, AI systems, and enterprise software. NovaCore's mission is to help organizations build reliable, secure, and useful digital products, with an emphasis on customer impact, engineering quality, responsible AI, continuous learning, clear communication, and operational ownership.",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420",
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
+        "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering"
+      ],
+      "metrics": {
         "contextual_relevancy": {
-            "completed": 9,
-            "average_score": 0.31
+          "score": 0.7857142857142857,
+          "reason": "The score is 0.79 because the retrieval context contains highly relevant statements such as 'NovaCore Technologies is a software and cloud engineering company that builds digital platforms, data products, and AI-powered enterprise solutions' and 'The company serves customers in financial services, retail, logistics, education, and technology,' which directly answer the input. However, it also includes irrelevant statements like 'The AI team recorded the highest Q2 cloud cost at $145,000' and 'Enterprise subscription customers may request a refund for an accidental duplicate charge within 30 calendar days,' which pertain to internal financial data and refund policies rather than the company's kind or type, preventing a higher score.",
+          "success": true,
+          "error": null
         },
         "faithfulness": {
-            "completed": 10,
-            "average_score": 0.97
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, confirming perfect faithfulness between the actual output and the retrieval context with no discrepancies.",
+          "success": true,
+          "error": null
         },
         "answer_relevancy": {
-            "completed": 10,
-            "average_score": 1.0
+          "score": 1.0,
+          "reason": "The output earns a 1.00 by perfectly addressing the question on NovaCore Technologies with absolutely no irrelevant statements—purely relevant and on point!",
+          "success": true,
+          "error": null
         }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 0.0,
+          "page_label": "1",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 0.0,
+          "page_label": "1",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 359.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 1
+        }
+      ]
     },
-    "results": [
-        {
-            "id": "NC-FA-001",
-            "input": "What kind of company is NovaCore Technologies?",
-            "actual_output": "NovaCore Technologies is a software and cloud engineering company that builds digital platforms, data products, and AI‑powered enterprise solutions.",
-            "retrieval_context": [
-                "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420",
-                "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
-                "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 0.0,
-                    "page_label": "1",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 0.0,
-                    "page_label": "1",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 359.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 1
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.7272727272727273,
-                    "reason": "The score is 0.73 because the context provides strong relevant details, such as stating 'NovaCore Technologies is a software and cloud engineering company' and listing its focus on 'AI-powered enterprise solutions', but it is diluted by irrelevant operational data like 'Q2 cloud cost' and 'Enterprise Customer Refund Policy' that do not describe the company's nature.",
-                    "success": true,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
+    {
+      "id": "NC-FA-015",
+      "input": "How many paid leave days do full-time employees receive annually?",
+      "expected_output": null,
+      "actual_output": "Full-time employees receive 25 paid leave days per calendar year.",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 2\n3. Employee Leave Policy\nFull-time employees receive 25 paid leave days per calendar year. Employees joining after July 1\nreceive a prorated allocation. Up to 5 unused leave days may be carried into the following year.\nEmployees also receive 10 paid sick days each year. Planned leave should normally be submitted\nthrough the HR portal at least 7 calendar days in advance and approved by the employee's direct\nmanager.",
+        "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
+        "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.0625,
+          "reason": "The score is 0.06 because the retrieval context is dominated by irrelevant statements—such as 'Employees joining after July 1 receive a prorated allocation', 'Up to 5 unused leave days may be carried into the following year', and 'Employees also receive 10 paid sick days each year'—none of which address the annual paid leave entitlement for full-time employees. The only relevant statement is 'Full-time employees receive 25 paid leave days per calendar year', which directly answers the input but is outweighed by the extensive off-topic content, resulting in a low contextual relevancy score of 0.06.",
+          "success": false,
+          "error": null
         },
-        {
-            "id": "NC-FA-015",
-            "input": "How many paid leave days do full-time employees receive annually?",
-            "actual_output": "Full‑time employees receive **25 paid leave days per calendar year**.",
-            "retrieval_context": [
-                "NovaCore Technologies - Internal Company Information\nPage 2\n3. Employee Leave Policy\nFull-time employees receive 25 paid leave days per calendar year. Employees joining after July 1\nreceive a prorated allocation. Up to 5 unused leave days may be carried into the following year.\nEmployees also receive 10 paid sick days each year. Planned leave should normally be submitted\nthrough the HR portal at least 7 calendar days in advance and approved by the employee's direct\nmanager.",
-                "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
-                "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 470.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 402.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.09090909090909091,
-                    "reason": "The score is 0.09 because the context is overwhelmingly irrelevant, containing unrelated topics such as 'annual learning budget', 'Remote Work Policy', 'refunds', and technical details like 'fraud-scoring call', which do not address the input's query about 'paid leave days'. Although the statement 'Full-time employees receive 25 paid leave days per calendar year' is directly relevant, it is a single data point amidst extensive irrelevant information regarding 'unused leave days' carry-over and 'paid sick days'.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, perfectly addressing the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradiction list is empty, meaning the actual output is fully faithful to the retrieval context with no discrepancies at all.",
+          "success": true,
+          "error": null
         },
-        {
-            "id": "NC-FA-059",
-            "input": "What is the standard remote-work allowance and fully remote approval requirement?",
-            "actual_output": "- **Standard remote‑work allowance:** Employees may expense up to **$50 per month** for work‑related home internet.  \n- **Fully remote approval requirement:** A fully remote arrangement must be approved by **both the department head and Human Resources**.",
-            "retrieval_context": [
-                "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
-                "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
-                "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 862.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 470.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1162.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.36363636363636365,
-                    "reason": "The score is 0.36 because while the context contains relevant details like the '$50 per month' internet expense and '$600' equipment allowance, it is heavily diluted by irrelevant technical and administrative data such as 'P95 API latency', 'Engineering Reliability Standards', and 'Customer support tickets' categorization.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements and directly addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-057",
-            "input": "What are the API availability and latency objectives?",
-            "actual_output": "- **Monthly availability objective for customer‑facing APIs:** 99.95%  \n- **P95 latency objective during normal operating conditions:** below 250 milliseconds",
-            "retrieval_context": [
-                "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
-                "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
-                "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1224.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 862.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 803.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.21428571428571427,
-                    "reason": "The score is 0.21 because the context is largely irrelevant, containing unrelated details like 'incident classification', 'home internet' expense limits, and 'Disk encryption' policies. However, it does include specific relevant statements such as 'NovaCore aims to keep P95 API latency below 250 milliseconds' and 'The monthly availability objective for customer-facing APIs is 99.95%', which directly address the input's query.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements, fully addressing the input with complete relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-035",
-            "input": "What does ERR_CONN_8421 indicate?",
-            "actual_output": "ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
-            "retrieval_context": [
-                "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
-                "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
-                "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1224.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1162.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 2
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": null,
-                    "reason": null,
-                    "success": false,
-                    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ksvpdgfme58svvy1f5xqxn3z` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 585, Requested 417. Please try again in 120ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with perfect relevancy.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-065",
-            "input": "List the Q2 cloud costs for AI, Platform, Data, and Security.",
-            "actual_output": "- AI: $145,000  \n- Platform: $120,000  \n- Data: $82,000  \n- Security: $64,000",
-            "retrieval_context": [
-                "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
-                "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering",
-                "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 0.0,
-                    "page_label": "1",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 359.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 0.0,
-                    "page_label": "1",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.14285714285714285,
-                    "reason": "The score is 0.14 because the context is overwhelmingly irrelevant, containing unrelated details like the 'Enterprise Customer Refund Policy', 'physical location', 'founding year', and 'employee count'. Although it includes the specific 'Q2 cloud costs' for AI, Platform, Data, and Security, the vast majority of the retrieved information does not address the input's request for financial figures.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-043",
-            "input": "Are consumed usage-based infrastructure charges refundable?",
-            "actual_output": "No. Consumed usage‑based infrastructure charges are non‑refundable, except where required by law or explicitly approved by Finance.",
-            "retrieval_context": [
-                "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
-                "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
-                "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 402.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 0.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1162.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.09090909090909091,
-                    "reason": "The score is 0.09 because the context is overwhelmingly irrelevant, containing unrelated details like 'Checkout team deployed payment-service release 4.8', 'Disk encryption', and 'Executive compensation data' confidentiality. Although one statement correctly notes that 'Usage-based infrastructure charges already consumed are non-refundable', the vast majority of the retrieved content fails to address the input's specific question about refundability.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 0.6666666666666666,
-                    "reason": "The score is 0.67 because the actual output presents usage-based infrastructure charges as absolutely non-refundable, omitting the specific exceptions for cases required by law or explicitly approved by Finance as stated in the retrieval context.",
-                    "success": false,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response contains no irrelevant statements and directly addresses the input with full relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-062",
-            "input": "What happened after release 4.8 and what cause did the review identify?",
-            "actual_output": "After deploying payment‑service release 4.8, monitoring showed higher checkout latency.  \nThe incident review identified **connection‑pool contention** as the primary cause of the slowdown.",
-            "retrieval_context": [
-                "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
-                "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
-                "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted."
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 803.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 402.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1224.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.46153846153846156,
-                    "reason": "The score is 0.46 because while the context contains highly relevant details stating that 'Release 4.8 added a new fraud-scoring call' and the review 'identified connection-pool contention as the primary cause', it is diluted by irrelevant information such as 'Employees must use company-approved devices' and 'refund processing times'.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with complete relevance.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-063",
-            "input": "What security controls are required for restricted internal system access?",
-            "actual_output": "Restricted internal system access requires the following security controls:\n\n- Use only company‑approved devices.  \n- Ensure the device’s disk is encrypted.  \n- Enable multi‑factor authentication (MFA).  \n- Access the system through the corporate VPN.",
-            "retrieval_context": [
-                "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
-                "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
-                "2. Departments\n Department\nPrimary Responsibility\nEngineering\nBackend, frontend, platform engineering, reliability, and internal tools\nAI & Data\nMachine learning, LLM applications, analytics, data platforms, and evaluation\nProduct\nProduct strategy, research, requirements, and roadmap planning\nSales\nEnterprise sales, partnerships, account growth, and customer relationships\nCustomer Success\nOnboarding, support, adoption, and customer training\nFinance & Operations"
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1162.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 803.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 0.0,
-                    "page_label": "1",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 795.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.4,
-                    "reason": "The score is 0.40 because while the context includes specific security controls like 'Multi-factor authentication must be enabled' and 'Restricted internal systems must be accessed through the corporate VPN', it is largely diluted by irrelevant information such as 'Executive compensation data is confidential', 'Customer support tickets are categorized as Critical, High, Normal, or Low priority', and details about 'fraud-scoring' and 'checkout latency'.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input.",
-                    "success": true,
-                    "error": null
-                }
-            }
-        },
-        {
-            "id": "NC-FA-064",
-            "input": "What are the response targets for Critical and Normal support tickets?",
-            "actual_output": "- **Critical tickets** – acknowledge within **15 minutes**.  \n- **Normal tickets** – provide an initial response within **one business day**.",
-            "retrieval_context": [
-                "Customer support tickets are categorized as Critical, High, Normal, or Low priority. Critical\nproduction-impacting issues should be acknowledged within 15 minutes. Normal support requests\nshould receive an initial response within one business day.",
-                "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
-                "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted."
-            ],
-            "retrieved_document_metadata": [
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1533.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 2.0,
-                    "page_label": "3",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1162.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                },
-                {
-                    "author": "(anonymous)",
-                    "creationdate": "2026-08-29T06:08:36+00:00",
-                    "creator": "(unspecified)",
-                    "keywords": "",
-                    "moddate": "2026-08-29T06:08:36+00:00",
-                    "page": 1.0,
-                    "page_label": "2",
-                    "producer": "ReportLab PDF Library - (opensource)",
-                    "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
-                    "start_index": 1224.0,
-                    "subject": "(unspecified)",
-                    "title": "NovaCore Technologies - Company Information",
-                    "total_pages": 3.0,
-                    "trapped": "/False"
-                }
-            ],
-            "source": [
-                {
-                    "document": "novacore_company_information.pdf",
-                    "page": 3
-                }
-            ],
-            "metrics": {
-                "contextual_relevancy": {
-                    "score": 0.3333333333333333,
-                    "reason": "The score is 0.33 because while the context contains relevant statements like 'Critical production-impacting issues should be acknowledged within 15 minutes' and 'Normal support requests should receive an initial response within one business day', it is largely irrelevant due to content discussing 'device usage policies', 'security requirements', and 'P95 API latency' which are unrelated to support ticket response targets.",
-                    "success": false,
-                    "error": null
-                },
-                "faithfulness": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
-                    "success": true,
-                    "error": null
-                },
-                "answer_relevancy": {
-                    "score": 1.0,
-                    "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
-                    "success": true,
-                    "error": null
-                }
-            }
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output perfectly answered the question about annual paid leave days for full-time employees with no irrelevant content, earning a perfect relevancy score of 1.00.",
+          "success": true,
+          "error": null
         }
-    ]
-}\n
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 470.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 402.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-059",
+      "input": "What is the standard remote-work allowance and fully remote approval requirement?",
+      "expected_output": null,
+      "actual_output": "Based on the retrieved NovaCore context:\n\n**Remote‑work allowance:**\n- Employees may expense up to **$50 per month** for work‑related home internet.\n- New full‑time employees may request a one‑time home‑office equipment allowance of up to **$600**.\n\n**Fully remote approval requirement:**\n- Fully remote arrangements require approval from **both the department head and Human Resources**.",
+      "retrieval_context": [
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
+        "manager.\n4. Learning and Development\nEngineering employees receive an annual learning budget of $1,500. AI and Data employees receive\n$2,000, while Sales employees receive $700. Approved expenses include courses, books, technical\ncertifications, and professional conferences.\n5. Remote Work Policy\nEmployees may work remotely up to three days per week. Teams may designate common office days\nfor collaboration. Fully remote arrangements require approval from both the department head and",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.3333333333333333,
+          "reason": "The retrieval context contains a mix of highly relevant remote-work policies (e.g., \"Fully remote arrangements require approval from both the department head and Human Resources\" and \"New full-time employees may request a one-time home-office equipment allowance of up to $600\") but is overwhelmingly dominated by unrelated statements about API latency, learning budgets, security protocols, and ticket prioritization, all explicitly noted as having \"nothing to do with remote-work allowance or fully remote approval requirements.\" This extensive irrelevant content dilutes the contextual relevance, resulting in a low score of 0.33.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, meaning the actual output is perfectly faithful to the retrieval context with no discrepancies. Excellent consistency!",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The response is perfectly relevant and concise, earning a flawless 1.00 score with no irrelevant statements.",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 862.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 470.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1162.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-057",
+      "input": "What are the API availability and latency objectives?",
+      "expected_output": null,
+      "actual_output": "Based on the retrieved NovaCore documentation:\n\n- **Monthly availability objective for customer-facing APIs**: 99.95%\n- **P95 API latency objective**: below 250 milliseconds during normal operating conditions",
+      "retrieval_context": [
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+        "for collaboration. Fully remote arrangements require approval from both the department head and\nHuman Resources.\n6. Home Internet and Equipment Benefits\nAll employees may expense up to $50 per month for work-related home internet. New full-time\nemployees may request a one-time home-office equipment allowance of up to $600.\n7. Engineering Reliability Standards\nNovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.",
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.21428571428571427,
+          "reason": "The score is 0.21 because the retrieval context contains mostly irrelevant statements, such as 'Production incidents are classified as SEV-1, SEV-2, or SEV-3, requiring immediate notification and a 5-minute acknowledgement target', 'Error code ERR_CONN_8421 indicates that the primary database connection pool is exhausted', and 'Fully remote arrangements require approval from both the department head and Human Resources', which have no bearing on API availability and latency objectives. Only two statements are relevant: 'NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.' and 'The monthly availability objective for customer-facing APIs is 99.95.%', which directly address the input, but they are sparse relative to the extensive off-topic content, resulting in a low contextual relevancy score of 0.21.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is perfectly faithful to the retrieval context—excellent alignment!",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output perfectly addressed the question about API availability and latency objectives with no irrelevant statements, achieving full relevance.",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1224.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 862.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 803.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-035",
+      "input": "What does ERR_CONN_8421 indicate?",
+      "expected_output": null,
+      "actual_output": "ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+      "retrieval_context": [
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted.",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.07142857142857142,
+          "reason": "The score is 0.07 because the retrieval context is dominated by irrelevant statements such as 'Employees must use company-approved devices for access to internal systems', 'Disk encryption is required', and 'Executive compensation data is confidential', which bear no relation to ERR_CONN_8421. The sole relevant statement, 'Error code ERR_CONN_8421 indicates that the primary database connection pool is exhausted,' is present but outweighed by the extensive unrelated content, resulting in a very low contextual relevancy score.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, indicating that the actual output fully aligns with the retrieval context and contains no discrepancies.",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output directly and accurately answers what ERR_CONN_8421 indicates with absolutely no irrelevant statements, maintaining full relevance to the input.",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1224.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1162.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-065",
+      "input": "List the Q2 cloud costs for AI, Platform, Data, and Security.",
+      "expected_output": null,
+      "actual_output": "- AI: $145,000  \n- Platform: $120,000  \n- Data: $82,000  \n- Security: $64,000",
+      "retrieval_context": [
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
+        "Headquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420\nPrimary business: Cloud platforms, data engineering, AI systems, and enterprise software\n1. Company Mission and Values\nNovaCore's mission is to help organizations build reliable, secure, and useful digital products. The\ncompany emphasizes customer impact, engineering quality, responsible AI, continuous learning, clear\ncommunication, and operational ownership.\n2. Departments\n Department\nPrimary Responsibility\nEngineering",
+        "NovaCore Technologies - Internal Company Information\nPage 1\n NovaCore Technologies\nCompany Information Handbook\nNovaCore Technologies is a software and cloud engineering company that builds digital platforms, data\nproducts, and AI-powered enterprise solutions. The company serves customers in financial services,\nretail, logistics, education, and technology.\nHeadquarters: Bengaluru, India\nFounded: 2019\nEmployees: Approximately 420"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.14285714285714285,
+          "reason": "The score is 0.14 because the retrieval context contains mostly irrelevant information (e.g., 'Headquarters: Bengaluru, India', 'Founded: 2019', 'Employees: Approximately 420'), with only two relevant statements about Q2 cloud costs ($145,000 for AI, $120,000 for Platform, $82,000 for Data, $64,000 for Security) buried among them, rendering the context largely unhelpful for the requested query.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, indicating perfect faithfulness with no misalignments between the actual output and the retrieval context.",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output perfectly matched the input with absolutely no irrelevant statements, making it fully relevant and highly accurate.",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 0.0,
+          "page_label": "1",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 359.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 0.0,
+          "page_label": "1",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-043",
+      "input": "Are consumed usage-based infrastructure charges refundable?",
+      "expected_output": null,
+      "actual_output": "According to the NovaCore Enterprise Customer Refund Policy, usage-based infrastructure charges already consumed are non-refundable except where required by law or explicitly approved by Finance.",
+      "retrieval_context": [
+        "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
+        "NovaCore Technologies - Internal Company Information\nPage 3\n8. Cloud Cost Summary\n Team\nQ2 Cloud Cost\nPlatform\n$120,000\nData\n$82,000\nAI\n$145,000\nSecurity\n$64,000\nThe AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at\n$120,000.\n9. Enterprise Customer Refund Policy\nEnterprise subscription customers may request a refund for an accidental duplicate charge within 30\ncalendar days of the invoice date. Approved refunds are normally returned to the original payment",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.1111111111111111,
+          "reason": "The score is 0.11 because the retrieval context is overwhelmingly dominated by irrelevant statements (e.g., \"The statement discusses refund processing timeframes, not the refundability of consumed usage-based infrastructure charges,\" and \"The statement 'The AI team recorded the highest Q2 cloud cost at $145,000, followed by the Platform team at $120,000' discusses Q2 cloud cost allocation among teams, which has no bearing on the refundability of consumed usage-based infrastructure charges\"), while only one statement directly addresses the input ('Usage-based infrastructure charges already consumed are non-refundable except where required by law or explicitly approved by Finance'), resulting in minimal overall contextual relevancy.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, meaning the actual output perfectly aligns with the retrieval context with zero discrepancies. Excellent faithfulness!",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The output achieved a perfect relevancy score of 1.00 because it fully addressed the input question with no irrelevant or off-topic statements.",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 402.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 0.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1162.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-062",
+      "input": "What happened after release 4.8 and what cause did the review identify?",
+      "expected_output": null,
+      "actual_output": "After the deployment of payment-service release 4.8 during the week of August 17, 2026, monitoring detected higher checkout latency. The team rolled back the default database connection-pool configuration on August 20, 2026. The incident review identified connection-pool contention as the primary cause of the slowdown.",
+      "retrieval_context": [
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
+        "calendar days of the invoice date. Approved refunds are normally returned to the original payment\nmethod within 5 to 7 business days. Usage-based infrastructure charges already consumed are\nnon-refundable except where required by law or explicitly approved by Finance.\n10. Recent Checkout Platform Update\nDuring the week of August 17, 2026, the Checkout team deployed payment-service release 4.8. The\nrelease added a new fraud-scoring call and changed the default database connection-pool",
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted."
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.42857142857142855,
+          "reason": "The score is 0.43 because the retrieval context is overwhelmingly irrelevant to the input. Most statements cover unrelated topics like device policies ('Employees must use company-approved devices for access to internal systems'), encryption ('Disk encryption is'), refund terms ('Approved refunds are normally returned to the original payment method within 5 to 7 business days'), infrastructure charges ('Usage-based infrastructure charges already consumed are non-refundable except where required by law or explicitly approved by Finance'), API latency ('NovaCore aims to keep P95 API latency below 250 milliseconds'), availability objectives ('The monthly availability objective for customer-facing APIs is 99.95%'), incident classification ('Production incidents are classified as SEV-1, SEV-2, or SEV-3'), and error codes ('Error code ERR_CONN_8421 indicates that the primary database connection pool is exhausted'), all explicitly noted as having 'nothing to do with what happened after release 4.8 and what cause the review identified.' Only a few statements are relevant, such as 'release added a new fraud-scoring call and changed the default database connection-pool configuration' and 'The incident review identified connection-pool contention as the primary cause of the slowdown,' which directly match the input.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness between the actual output and the retrieval context. Excellent consistency!",
+          "success": true,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output is perfectly relevant, concise, and directly answers everything asked with absolutely no irrelevant statements—excellent work!",
+          "success": true,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 803.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 402.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1224.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-063",
+      "input": "What security controls are required for restricted internal system access?",
+      "expected_output": null,
+      "actual_output": "",
+      "retrieval_context": [
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
+        "release added a new fraud-scoring call and changed the default database connection-pool\nconfiguration. Monitoring showed higher checkout latency after deployment. The team rolled back the\nconnection-pool configuration on August 20, 2026. The incident review identified connection-pool\ncontention as the primary cause of the slowdown.\n11. Information Security\nEmployees must use company-approved devices for access to internal systems. Disk encryption is",
+        "2. Departments\n Department\nPrimary Responsibility\nEngineering\nBackend, frontend, platform engineering, reliability, and internal tools\nAI & Data\nMachine learning, LLM applications, analytics, data platforms, and evaluation\nProduct\nProduct strategy, research, requirements, and roadmap planning\nSales\nEnterprise sales, partnerships, account growth, and customer relationships\nCustomer Success\nOnboarding, support, adoption, and customer training\nFinance & Operations"
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.3157894736842105,
+          "reason": "The score is 0.32 because the retrieval context includes only a few relevant security controls—such as 'Restricted internal systems must be accessed through the corporate VPN' and 'Multi-factor authentication must be enabled'—but is largely filled with irrelevant information. As stated in the irrelevancy reasons, details like 'Customer support tickets are categorized as Critical, High, Normal, or Low priority' and 'release added a new fraud-scoring call' have no connection to restricted internal system access controls. While statements like 'Employees must use company-approved devices for access to internal systems' are directly pertinent, the overwhelming majority of the context does not address the query, resulting in low overall relevancy.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Faithfulness' metric"
+        },
+        "answer_relevancy": {
+          "score": null,
+          "reason": null,
+          "success": false,
+          "error": "'actual_output' cannot be empty for the 'Answer Relevancy' metric"
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1162.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 803.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 0.0,
+          "page_label": "1",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 795.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "NC-FA-064",
+      "input": "What are the response targets for Critical and Normal support tickets?",
+      "expected_output": null,
+      "actual_output": "Based on the retrieved NovaCore documentation:\n\n- **Critical support tickets**: acknowledged within 15 minutes (for production-impacting issues)  \n- **Normal support tickets**: initial response within one business day  \n\nThese are the specified response targets for the respective priority levels as outlined in NovaCore's support and escalation policies.",
+      "retrieval_context": [
+        "Customer support tickets are categorized as Critical, High, Normal, or Low priority. Critical\nproduction-impacting issues should be acknowledged within 15 minutes. Normal support requests\nshould receive an initial response within one business day.",
+        "Employees must use company-approved devices for access to internal systems. Disk encryption is\nrequired, multi-factor authentication must be enabled, and restricted internal systems must be accessed\nthrough the corporate VPN. Executive compensation data is confidential. Engineering runbooks are\nrestricted to authorized Engineering personnel.\n12. Support and Escalation\nCustomer support tickets are categorized as Critical, High, Normal, or Low priority. Critical",
+        "NovaCore aims to keep P95 API latency below 250 milliseconds during normal operating conditions.\nThe monthly availability objective for customer-facing APIs is 99.95%.\nProduction incidents are classified as SEV-1, SEV-2, or SEV-3. SEV-1 incidents require immediate\nnotification of the on-call engineer and incident commander. The initial acknowledgement target is 5\nminutes.\nError code ERR_CONN_8421 indicates that the primary database connection pool is exhausted."
+      ],
+      "metrics": {
+        "contextual_relevancy": {
+          "score": 0.25,
+          "reason": "The score is 0.25 because the retrieval context contains relevant response targets—'Critical production-impacting issues should be acknowledged within 15 minutes' and 'Normal support requests should receive an initial response within one business day'—but is largely comprised of irrelevant statements, such as 'Customer support tickets are categorized as Critical, High, Normal, or Low priority' which 'only provides ticket categorization but does not specify response targets for Critical and Normal support tickets,' resulting in partial relevance diluted by unrelated content.",
+          "success": false,
+          "error": null
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the contradictions list is empty, meaning the actual output fully aligns with the retrieval context with no discrepancies.",
+          "success": false,
+          "error": null
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output perfectly addressed the input with absolutely no irrelevant statements, demonstrating full relevance and excellent clarity.",
+          "success": false,
+          "error": null
+        }
+      },
+      "retrieved_document_metadata": [
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1533.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 2.0,
+          "page_label": "3",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1162.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        },
+        {
+          "author": "(anonymous)",
+          "creationdate": "2026-08-29T06:08:36+00:00",
+          "creator": "(unspecified)",
+          "keywords": "",
+          "moddate": "2026-08-29T06:08:36+00:00",
+          "page": 1.0,
+          "page_label": "2",
+          "producer": "ReportLab PDF Library - (opensource)",
+          "source": "F:\\DsWithBuppy_Agentic AI Course： Build Al Agents & Automate Workflows\\IT-Support-Agentic-RAG\\IT-Support-Agentic-RAG\\uploads\\novacore_company_information.pdf",
+          "start_index": 1224.0,
+          "subject": "(unspecified)",
+          "title": "NovaCore Technologies - Company Information",
+          "total_pages": 3.0,
+          "trapped": "/False"
+        }
+      ],
+      "source": [
+        {
+          "document": "novacore_company_information.pdf",
+          "page": 3
+        }
+      ]
+    }
+  ]
+}
